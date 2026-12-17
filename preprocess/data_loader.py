@@ -523,7 +523,7 @@ class Dataset(Genotype):
             cov_ids = np.asarray(cov.index, dtype=y_ids.dtype).flatten()
             _, cov_index = self.match_data(data_ids1=self.sample_ids, data_ids2=cov_ids)
             if len(cov_index) == len(self.sample_ids):
-                self.fixed = torch.tensor(cov.values, dtype=torch.float64).flatten()[cov_index]
+                self.fixed = torch.tensor(cov.values, dtype=torch.float64)[cov_index,:]
             else:
                 raise Exception('Sample ids of covariates and phenotype do not match.')
         self.get_fixed_effects()
